@@ -21,12 +21,12 @@ export const buses = [
 
   {
     id: 3,
-    routeNumber: "44",
+    routeNumber: "305",
     destination: "University Campus",
     driver: "Michael Chen",
     status: "Arrived",
-    departureTime: "08:45 AM",
-    platform: "A3",
+    departureTime: "11:45 AM",
+    platform: "B3",
   },
 
   {
@@ -41,7 +41,7 @@ export const buses = [
 
   {
     id: 5,
-    routeNumber: "77",
+    routeNumber: "204",
     destination: "Sports Complex",
     driver: "James Wilson",
     status: "Delayed",

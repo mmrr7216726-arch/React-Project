@@ -1,15 +1,23 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Header from "./components/Header";
 import BusList from "./components/BusList";
-import { buses as initialBuses } from "./data/buses";
+// import { buses as initialBuses } from "./data/buses";
 import "./App.css";
 
 function App() {
-  const [busList, setBusList] = useState(initialBuses);
+  // const [busList, setBusList] = useState(initialBuses);
+  const [busList, setBusList] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [filterStatus, setFilterStatus] = useState("All");
   const [sortByTime, setSortByTime] = useState(false);
   const [showForm, setShowForm] = useState(false);
+
+  useEffect(() => {
+  fetch("http://127.0.0.1:8000/buses")
+    .then((res) => res.json())
+    .then((data) => setBusList(data.buses))
+    .catch((err) => console.error("Failed to fetch buses:", err));
+}, []);
 
   // Form state
   const [newBus, setNewBus] = useState({
